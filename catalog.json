@@ -72,7 +72,7 @@
       "path": "oh-my-ztty",
       "url": "https://github.com/LIghtJUNction/oh-my-ztty.git",
       "branch": "main",
-      "commit": "a1f4ff6791194469ba4aa8972b4066790ad7358f",
+      "commit": "99748cb99e98bee95a6606cd4fae041c2bb275c1",
       "role": "suite",
       "manifests": [],
       "requires": [
@@ -92,7 +92,7 @@
       "path": "ssmcp",
       "url": "https://github.com/LIghtJUNction/ssmcp.git",
       "branch": "main",
-      "commit": "44573d83f2f857f9a87db4432d688857f7bc334d",
+      "commit": "83ae9113f10c86709404ebb4ea0cf6307ca31b2f",
       "role": "application",
       "manifests": [
         "Cargo.toml",
@@ -496,7 +496,7 @@
       "path": "zrun",
       "url": "https://github.com/LIghtJUNction/zrun.git",
       "branch": "main",
-      "commit": "45a13ddea8e3a2b0bc139355fe32db97ce3f69d3",
+      "commit": "100ef1cd82f4ba5d0ae41ca130ce6c1bcf286c48",
       "role": "library",
       "manifests": [
         "Cargo.toml"
@@ -2935,7 +2935,7 @@
     },
     {
       "name": "ssmcp",
-      "version": "0.10.56",
+      "version": "0.10.61",
       "repository": "ssmcp",
       "manifest": "ssmcp/Cargo.toml",
       "workspace": "ssmcp",
@@ -2949,7 +2949,7 @@
         {
           "name": "axum",
           "alias": null,
-          "requirement": "^0.8",
+          "requirement": "=0.8.9",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -2969,7 +2969,7 @@
         {
           "name": "base64",
           "alias": null,
-          "requirement": "^0.23.1",
+          "requirement": "=0.23.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -2984,7 +2984,7 @@
         {
           "name": "cap-fs-ext",
           "alias": null,
-          "requirement": "^4.0.3",
+          "requirement": "=4.0.3",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(not(target_os = \"linux\"))",
@@ -2997,7 +2997,7 @@
         {
           "name": "cap-std",
           "alias": null,
-          "requirement": "^4.0.3",
+          "requirement": "=4.0.3",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(not(target_os = \"linux\"))",
@@ -3010,7 +3010,7 @@
         {
           "name": "flate2",
           "alias": null,
-          "requirement": "^1.1.11",
+          "requirement": "=1.1.11",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3025,7 +3025,7 @@
         {
           "name": "futures-util",
           "alias": null,
-          "requirement": "^0.3",
+          "requirement": "=0.3.34",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3041,7 +3041,7 @@
         {
           "name": "getrandom",
           "alias": null,
-          "requirement": "^0.4.3",
+          "requirement": "=0.4.3",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3054,7 +3054,7 @@
         {
           "name": "httpdate",
           "alias": null,
-          "requirement": "^1",
+          "requirement": "=1.0.3",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3067,7 +3067,7 @@
         {
           "name": "image",
           "alias": null,
-          "requirement": "^0.25.10",
+          "requirement": "=0.25.10",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3085,7 +3085,7 @@
         {
           "name": "libc",
           "alias": null,
-          "requirement": "^0.2",
+          "requirement": "=0.2.191",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3098,7 +3098,7 @@
         {
           "name": "mime",
           "alias": null,
-          "requirement": "^0.3",
+          "requirement": "=0.3.18",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(all(not(target_os = \"macos\"), not(windows)))",
@@ -3111,7 +3111,7 @@
         {
           "name": "miniz_oxide",
           "alias": null,
-          "requirement": "^0.9.1",
+          "requirement": "=0.9.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3124,7 +3124,7 @@
         {
           "name": "png",
           "alias": null,
-          "requirement": "^0.18",
+          "requirement": "=0.18.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3137,7 +3137,7 @@
         {
           "name": "portable-pty",
           "alias": null,
-          "requirement": "^0.9",
+          "requirement": "=0.9.0",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(not(target_os = \"linux\"))",
@@ -3150,7 +3150,7 @@
         {
           "name": "rcgen",
           "alias": null,
-          "requirement": "^0.14.10",
+          "requirement": "=0.14.10",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3165,7 +3165,7 @@
         {
           "name": "reqwest",
           "alias": null,
-          "requirement": "^0.13.5",
+          "requirement": "=0.13.5",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3183,7 +3183,7 @@
         {
           "name": "ring",
           "alias": null,
-          "requirement": "^0.17",
+          "requirement": "=0.17.14",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3196,7 +3196,7 @@
         {
           "name": "rustls",
           "alias": null,
-          "requirement": "^0.23",
+          "requirement": "=0.23.46",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3213,7 +3213,7 @@
         {
           "name": "rustls-webpki",
           "alias": "webpki",
-          "requirement": "^0.103",
+          "requirement": "=0.103.17",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3229,7 +3229,7 @@
         {
           "name": "serde",
           "alias": null,
-          "requirement": "^1",
+          "requirement": "=1.0.229",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3244,7 +3244,7 @@
         {
           "name": "serde_json",
           "alias": null,
-          "requirement": "^1",
+          "requirement": "=1.0.154",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3259,7 +3259,7 @@
         {
           "name": "serde_urlencoded",
           "alias": null,
-          "requirement": "^0.7",
+          "requirement": "=0.7.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3272,7 +3272,7 @@
         {
           "name": "sha2",
           "alias": null,
-          "requirement": "^0.11.1",
+          "requirement": "=0.11.2",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3287,7 +3287,7 @@
         {
           "name": "subtle",
           "alias": null,
-          "requirement": "^2.6",
+          "requirement": "=2.6.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3300,7 +3300,7 @@
         {
           "name": "tar",
           "alias": null,
-          "requirement": "^0.4.46",
+          "requirement": "=0.4.46",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3313,7 +3313,7 @@
         {
           "name": "time",
           "alias": null,
-          "requirement": "^0.3.55",
+          "requirement": "=0.3.55",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(target_os = \"linux\")",
@@ -3326,7 +3326,7 @@
         {
           "name": "tokio",
           "alias": null,
-          "requirement": "^1.54",
+          "requirement": "=1.54.1",
           "explicit_version": true,
           "kind": "dev",
           "target": null,
@@ -3341,7 +3341,7 @@
         {
           "name": "tokio",
           "alias": null,
-          "requirement": "^1.54",
+          "requirement": "=1.54.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3365,7 +3365,7 @@
         {
           "name": "tokio-rustls",
           "alias": null,
-          "requirement": "^0.26",
+          "requirement": "=0.26.6",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3380,7 +3380,7 @@
         {
           "name": "tokio-tungstenite",
           "alias": null,
-          "requirement": "^0.30.0",
+          "requirement": "=0.30.0",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3396,7 +3396,7 @@
         {
           "name": "toml",
           "alias": null,
-          "requirement": "^1.2.2",
+          "requirement": "=1.2.3",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3414,7 +3414,7 @@
         {
           "name": "toml_edit",
           "alias": null,
-          "requirement": "^0.25.20",
+          "requirement": "=0.25.21",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3430,7 +3430,7 @@
         {
           "name": "unicode-width",
           "alias": null,
-          "requirement": "^0.2",
+          "requirement": "=0.2.3",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3443,7 +3443,7 @@
         {
           "name": "vt100",
           "alias": null,
-          "requirement": "^0.18.1",
+          "requirement": "=0.18.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3471,7 +3471,7 @@
         {
           "name": "webpki-roots",
           "alias": null,
-          "requirement": "^1",
+          "requirement": "=1.0.12",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3484,7 +3484,7 @@
         {
           "name": "windows-sys",
           "alias": null,
-          "requirement": "^0.61",
+          "requirement": "=0.61.2",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(windows)",
@@ -3517,8 +3517,8 @@
         {
           "name": "zbridge",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.1.0",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3530,8 +3530,8 @@
         {
           "name": "zharness",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.6.0",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3545,8 +3545,8 @@
         {
           "name": "zhex",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.1.3",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3558,8 +3558,8 @@
         {
           "name": "zi18n",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.1.0",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3571,7 +3571,7 @@
         {
           "name": "zip",
           "alias": null,
-          "requirement": "^9.8.2",
+          "requirement": "=9.8.2",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3586,8 +3586,8 @@
         {
           "name": "zplugin",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.3.1",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3617,8 +3617,8 @@
         {
           "name": "ztuio",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.1.0",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -3648,7 +3648,7 @@
         {
           "name": "base64",
           "alias": null,
-          "requirement": "^0.23.1",
+          "requirement": "=0.23.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3663,7 +3663,7 @@
         {
           "name": "serde_json",
           "alias": null,
-          "requirement": "^1",
+          "requirement": "=1.0.154",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3689,7 +3689,7 @@
         {
           "name": "tokio",
           "alias": null,
-          "requirement": "^1.54",
+          "requirement": "=1.54.1",
           "explicit_version": true,
           "kind": "dev",
           "target": null,
@@ -3705,7 +3705,7 @@
         {
           "name": "tokio",
           "alias": null,
-          "requirement": "^1.54",
+          "requirement": "=1.54.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3722,7 +3722,7 @@
         {
           "name": "unicode-width",
           "alias": null,
-          "requirement": "^0.2",
+          "requirement": "=0.2.3",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3735,7 +3735,7 @@
         {
           "name": "vt100",
           "alias": null,
-          "requirement": "^0.18.1",
+          "requirement": "=0.18.1",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -3748,8 +3748,8 @@
         {
           "name": "zgpui",
           "alias": null,
-          "requirement": "*",
-          "explicit_version": false,
+          "requirement": "=0.1.9",
+          "explicit_version": true,
           "kind": "normal",
           "target": null,
           "optional": false,
@@ -5855,7 +5855,7 @@
     },
     {
       "name": "zrun",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/Cargo.toml",
       "workspace": "zrun",
@@ -5889,7 +5889,7 @@
         {
           "name": "zrun-executor",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -5902,7 +5902,7 @@
         {
           "name": "zrun-io",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -5915,7 +5915,7 @@
         {
           "name": "zrun-sync",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -5928,7 +5928,7 @@
         {
           "name": "zrun-task",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -5941,7 +5941,7 @@
         {
           "name": "zrun-time",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -5955,7 +5955,7 @@
     },
     {
       "name": "zrun-bench",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-bench/Cargo.toml",
       "workspace": "zrun",
@@ -6046,7 +6046,7 @@
     },
     {
       "name": "zrun-cli",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-cli/Cargo.toml",
       "workspace": "zrun",
@@ -6180,7 +6180,7 @@
         {
           "name": "zrun",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(target_os = \"linux\")",
@@ -6195,7 +6195,7 @@
         {
           "name": "zrun-plugin-api",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": "cfg(target_os = \"linux\")",
@@ -6209,7 +6209,7 @@
     },
     {
       "name": "zrun-executor",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-executor/Cargo.toml",
       "workspace": "zrun",
@@ -6238,7 +6238,7 @@
         {
           "name": "zrun-io",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -6251,7 +6251,7 @@
         {
           "name": "zrun-sync",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "dev",
           "target": null,
@@ -6264,7 +6264,7 @@
         {
           "name": "zrun-task",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -6277,7 +6277,7 @@
         {
           "name": "zrun-time",
           "alias": null,
-          "requirement": "=0.1.0-p0.15",
+          "requirement": "=0.1.0-p0.16",
           "explicit_version": true,
           "kind": "normal",
           "target": null,
@@ -6291,7 +6291,7 @@
     },
     {
       "name": "zrun-io",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-io/Cargo.toml",
       "workspace": "zrun",
@@ -6334,7 +6334,7 @@
     },
     {
       "name": "zrun-plugin-api",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-plugin-api/Cargo.toml",
       "workspace": "zrun",
@@ -6377,7 +6377,7 @@
     },
     {
       "name": "zrun-sync",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-sync/Cargo.toml",
       "workspace": "zrun",
@@ -6389,7 +6389,7 @@
     },
     {
       "name": "zrun-task",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-task/Cargo.toml",
       "workspace": "zrun",
@@ -6415,7 +6415,7 @@
     },
     {
       "name": "zrun-time",
-      "version": "0.1.0-p0.15",
+      "version": "0.1.0-p0.16",
       "repository": "zrun",
       "manifest": "zrun/crates/zrun-time/Cargo.toml",
       "workspace": "zrun",
