@@ -145,6 +145,3 @@
 [submodule "zaccel"]
 	path = zaccel
 	url = https://github.com/LIghtJUNction/zaccel.git
-[submodule "magicbox"]
-	path = magicbox
-	url = https://github.com/LIghtJUNction/magicbox.git
