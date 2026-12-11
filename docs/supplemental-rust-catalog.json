@@ -702,25 +702,6 @@
           "evidence": "https://github.com/LIghtJUNction/weyriva-shell/blob/6a79f3f59d80456d6930566fe7fe8687177ec209/Cargo.toml"
         }
       ]
-    },
-    {
-      "name": "zchat",
-      "default_branch": "main",
-      "commit": "8da8def04b0529a6f9a03709be8e043f043ea57b",
-      "workspaces": [
-        {
-          "manifest": "Cargo.toml",
-          "root": ".",
-          "package": "zchat",
-          "toolchain": "1.100.0",
-          "toolchain_evidence": "rust-toolchain.toml",
-          "cargo_rust_version": "1.100",
-          "compiler_for_pilot": "1.100.0",
-          "validation": "unscanned_candidate",
-          "known_constraints": "Cargo metadata and target requirements not runtime-verified.",
-          "evidence": "https://github.com/LIghtJUNction/zchat/blob/8da8def04b0529a6f9a03709be8e043f043ea57b/Cargo.toml"
-        }
-      ]
     }
   ],
   "historical_repositories": [
