@@ -139,3 +139,12 @@
 [submodule "zchat"]
 	path = zchat
 	url = https://github.com/LIghtJUNction/zchat.git
+[submodule "zbridge"]
+	path = zbridge
+	url = https://github.com/LIghtJUNction/zbridge.git
+[submodule "zrun"]
+	path = zrun
+	url = https://github.com/LIghtJUNction/zrun.git
+[submodule "zaccel"]
+	path = zaccel
+	url = https://github.com/LIghtJUNction/zaccel.git

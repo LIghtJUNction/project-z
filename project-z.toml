@@ -4,8 +4,23 @@ schema_version = 1
 system_library = "zsys"
 forbidden_packages = ["ztty-ui", "ztui-core", "zui", "zui-native"]
 
+[repositories.zrun]
+role = "library"
+manifests = ["Cargo.toml"]
+# zrun --zmem optionally launches the standalone zmem CLI.
+requires = ["zmem"]
+
+[repositories.zaccel]
+role = "application"
+manifests = ["Cargo.toml"]
+
+[repositories.zbridge]
+role = "library"
+manifests = ["Cargo.toml"]
+
 [repositories.ssmcp]
 role = "application"
+manifests = ["Cargo.toml", "apps/ssmcp-desktop/Cargo.toml"]
 # Manages the standalone Zuse CLI at runtime; it is not a linked Cargo dependency.
 requires = ["zuse"]
 
@@ -22,6 +37,7 @@ source_links = { "apps/zcall-gui" = "zcall-gui" }
 
 [repositories.zuse]
 role = "application"
+manifests = ["Cargo.toml", "apps/writer/Cargo.toml"]
 
 [repositories.zcall]
 manifests = ["Cargo.toml", "fuzz/Cargo.toml"]
@@ -47,7 +63,8 @@ role = "shell"
 
 [repositories.oh-my-ztty]
 role = "suite"
-requires = ["ztty", "ssmcp", "zshard", "zdot", "zrc", "zfetch", "zmem"]
+# Linux launchers select the separately installed native zrun shell by default.
+requires = ["ztty", "zrun", "ssmcp", "zshard", "zdot", "zrc", "zfetch", "zmem", "zuse"]
 
 [repositories.zcall-gui]
 role = "application"
@@ -55,6 +72,7 @@ requires = ["zcalld", "zgpui"]
 
 [repositories.lmm-api-source]
 role = "application"
+requires = ["lmm"]
 manifests = ["services/core/Cargo.toml"]
 source_links = { "apps/cli" = "lmm" }
 
@@ -82,7 +100,13 @@ requires = ["zconv", "zclap", "zgpui", "zi18n"]
 
 [repositories.OniMods]
 role = "application"
-manifests = ["Cargo.toml"]
+# Keep active standalone simulation workspaces in locked source verification.
+manifests = [
+  "Cargo.toml",
+  "mods/CycleTrim/OniSim/gpu/Cargo.toml",
+  "mods/CycleTrim/OniSim/native/Cargo.toml",
+  "mods/CycleTrim/OniSim/lean-lab/harness/Cargo.toml",
+]
 
 [repositories.zcall-omarchy]
 role = "application"

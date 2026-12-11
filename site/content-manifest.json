@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-22T11:52:08.089779Z",
+  "generated_at": "2026-11-25T22:27:08.060221Z",
   "projects": [
     {
       "id": "lmm",
@@ -1803,42 +1803,6 @@
           "file": "content/projects/zmime/safety.md",
           "source": "https://github.com/LIghtJUNction/zmime/blob/2d5930955ed8086e12a6ab6cd3dd5caa837e1a42/docs/safety.md",
           "path": "docs/safety.md"
-        }
-      ]
-    },
-    {
-      "id": "zobs",
-      "name": "zobs",
-      "repository": "https://github.com/LIghtJUNction/zobs",
-      "branch": "main",
-      "commit": "6bddc40f46cc8eb97d9f5219ef3654adb06486bb",
-      "description": "Lightweight Project Z recording studio with zgpui, CLI and MCP",
-      "visibility": "public",
-      "metadata_source": "https://api.github.com/repos/LIghtJUNction/zobs",
-      "role": "application",
-      "additional": true,
-      "readme_source": "https://github.com/LIghtJUNction/zobs/blob/6bddc40f46cc8eb97d9f5219ef3654adb06486bb/README.md",
-      "pages": [
-        {
-          "slug": "",
-          "title": "概览",
-          "file": "content/projects/zobs/index.md",
-          "source": "https://github.com/LIghtJUNction/zobs/blob/6bddc40f46cc8eb97d9f5219ef3654adb06486bb/README.md",
-          "path": "README.md"
-        },
-        {
-          "slug": "operations",
-          "title": "Operating zobs",
-          "file": "content/projects/zobs/operations.md",
-          "source": "https://github.com/LIghtJUNction/zobs/blob/6bddc40f46cc8eb97d9f5219ef3654adb06486bb/docs/OPERATIONS.md",
-          "path": "docs/OPERATIONS.md"
-        },
-        {
-          "slug": "performance",
-          "title": "Performance evaluation",
-          "file": "content/projects/zobs/performance.md",
-          "source": "https://github.com/LIghtJUNction/zobs/blob/6bddc40f46cc8eb97d9f5219ef3654adb06486bb/docs/PERFORMANCE.md",
-          "path": "docs/PERFORMANCE.md"
         }
       ]
     },

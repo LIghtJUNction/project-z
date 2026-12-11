@@ -51,7 +51,11 @@ Cargo.lock 保存本轮解析的具体 Git 提交。维护者通过 `cargo updat
 
 ## 项目与传播
 
+Project Z 本地服务共用 [Unix socket 规范](docs/unix-sockets.md)，定义默认路径、权限、生命周期和 MCP 接入方式。
+
 [项目索引](docs/PROJECTS.md) 列出仓库、实际 package、版本、关联与提交。`.gitmodules` 定义仓库 URL，`project-z.toml` 定义角色、特殊 manifest 和运行时关系。一个仓库可以含多个 package；独立子模块属于自己的仓库，不按目录位置误归给应用。
+
+[底层 z 库依赖替换计划](docs/maintenance/2026-11-23-dependency-replacement.md) 按实际调用边界安排通用能力复用、消费者代码删除与传播验收，并记录 zrun 接入 zharness、ssmcp 前仍需补齐的能力。
 
 底层库的负责人负责推进所有受影响的消费者，包括兼容适配、声明、锁文件、源码指针和对应行为的验证。按依赖顺序先推送子仓，再同步聚合图。新增库使用 `git submodule add <GitHub URL> <目录>` 登记；不要凭名称前缀推断包归属。
 
@@ -68,6 +72,8 @@ python3 scripts/project_z.py order
 使用 zmem 0.4 或更新版本时，这些后台任务还会在启动前检查可用内存和内存 PSI。压力高时默认等待最多 60 秒，超时返回 75，命令不会启动；显式运行可用 `--wait-timeout` 调整等待。交互任务绕过准入，Cargo metadata 查询不加入等待。该入口只纳管它启动的任务，不拦截任意终端命令。参见 [zmem 启动准入说明](https://github.com/LIghtJUNction/zmem/blob/main/docs/background-admission.md)。
 
 ## 记录与发布
+
+[可选 Rust 架构观测](docs/deslop-observation.md)用 `deslop-please` 报告已登记的公开 Rust 工作区，独立于发布与既有 CI。
 
 日常开发以本地验证为准；正式发行保留必要的构建、签名、制品与部署流程。报告记录实际源码、命令、结果和未覆盖范围，历史记录中的旧 SHA 保持原样。
 
