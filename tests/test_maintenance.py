@@ -63,6 +63,46 @@ class AuditBoundaries(unittest.TestCase):
         self.assertEqual(maintenance.github_identity("git@github.com:Owner/znew.git"), ("Owner", "znew"))
 
 
+class UpstreamAncestry(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="project-z-ancestry-")
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name)
+        git(self.repo, "init", "-b", "fixture")
+        git(self.repo, "config", "user.name", "Project Z test")
+        git(self.repo, "config", "user.email", "project-z-test@example.invalid")
+        git(self.repo, "commit", "--allow-empty", "-m", "common base")
+        self.base = git(self.repo, "rev-parse", "HEAD")
+        self.pinned = git(self.repo, "commit-tree", "HEAD^{tree}", "-p", self.base, "-m", "pinned")
+
+    def check(self, upstream):
+        maintenance.require_fast_forward(self.repo, {
+            "path": "ssmcp", "branch": "main", "pinned": self.pinned, "upstream": upstream,
+        })
+
+    def test_same_commit_and_descendant_pass(self):
+        self.check(self.pinned)
+        self.check(git(self.repo, "commit-tree", "HEAD^{tree}", "-p", self.pinned, "-m", "next"))
+
+    def test_divergence_identifies_both_revisions(self):
+        sibling = git(self.repo, "commit-tree", "HEAD^{tree}", "-p", self.base, "-m", "sibling")
+        with self.assertRaisesRegex(maintenance.MaintenanceError, "not a fast-forward") as caught:
+            self.check(sibling)
+        for value in ("ssmcp", "main", self.pinned[:12], sibling[:12]):
+            self.assertIn(value, str(caught.exception))
+
+    def test_missing_object_is_not_reported_as_divergence(self):
+        with self.assertRaisesRegex(maintenance.MaintenanceError, "could not check ancestry") as caught:
+            self.check("f" * len(self.pinned))
+        self.assertIn("git exited", str(caught.exception))
+        self.assertNotIn("divergence", str(caught.exception))
+
+    def test_timeout_blocks_without_claiming_divergence(self):
+        with patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired("git", 90)):
+            with self.assertRaisesRegex(maintenance.MaintenanceError, "could not check ancestry.*timed out"):
+                self.check(self.pinned)
+
+
 class IsolatedApply(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="project-z-maintenance-tests-")

@@ -288,6 +288,21 @@ def coordinate(root):
     return output
 
 
+def require_fast_forward(repository, row):
+    pinned, upstream = row["pinned"], row["upstream"]
+    revisions = f"pinned {pinned[:12]}, upstream {row['branch']} {upstream[:12]}"
+    failure = f"{row['path']}: could not check ancestry ({revisions})"
+    try:
+        result = subprocess.run(["git", "merge-base", "--is-ancestor", pinned, upstream],
+                                cwd=repository, capture_output=True, text=True, timeout=90)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise MaintenanceError(f"{failure}: {error}") from error
+    if result.returncode == 1:
+        raise MaintenanceError(f"{row['path']}: upstream is not a fast-forward ({revisions}). Review the divergence")
+    if result.returncode:
+        raise MaintenanceError(f"{failure}: git exited {result.returncode}: {result.stderr.strip()[-3000:]}")
+
+
 def apply_snapshot(root, report, destination=None, *, repositories=None):
     """Only this explicit entry point mutates Git, and only in a new worktree."""
     require_clean(root)
@@ -331,10 +346,7 @@ def apply_snapshot(root, report, destination=None, *, repositories=None):
             run(["git", "fetch", "--no-tags", "--no-recurse-submodules", "origin", f"+refs/heads/{row['branch']}:{remote_ref}"], repository, 120)
             if run(["git", "rev-parse", "FETCH_HEAD"], repository) != row["upstream"]:
                 raise MaintenanceError(f"{row['path']}: upstream moved after audit; rerun in a new worktree")
-            try:
-                run(["git", "merge-base", "--is-ancestor", row["pinned"], row["upstream"]], repository)
-            except MaintenanceError as error:
-                raise MaintenanceError(f"{row['path']}: upstream is not a fast-forward; review the divergence") from error
+            require_fast_forward(repository, row)
             run(["git", "-c", "submodule.recurse=false", "checkout", "--detach", row["upstream"]], repository)
             run(["git", "symbolic-ref", "refs/remotes/origin/HEAD", remote_ref], repository)
         # Populate nested trees only after their parent reaches its final pin.
