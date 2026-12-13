@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import string
 import subprocess
 import sys
 import tempfile
@@ -298,6 +299,15 @@ def require_fast_forward(repository, row):
     except (OSError, subprocess.TimeoutExpired) as error:
         raise MaintenanceError(f"{failure}: {error}") from error
     if result.returncode == 1:
+        try:
+            history = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                                     cwd=repository, capture_output=True, text=True, timeout=90)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise MaintenanceError(f"{failure}: {error}") from error
+        if history.returncode or history.stdout.strip() not in ("true", "false"):
+            raise MaintenanceError(f"{failure}: could not determine whether the checkout is shallow")
+        if history.stdout.strip() == "true":
+            raise MaintenanceError(f"{failure}: shallow history is incomplete. Use a full checkout and rerun")
         raise MaintenanceError(f"{row['path']}: upstream is not a fast-forward ({revisions}). Review the divergence")
     if result.returncode:
         raise MaintenanceError(f"{failure}: git exited {result.returncode}: {result.stderr.strip()[-3000:]}")
@@ -388,7 +398,13 @@ def apply_snapshot(root, report, destination=None, *, repositories=None):
 
 def markdown(report):
     def cell(value):
-        return str(value).replace("\n", " ").replace("|", "\\|").replace("`", "'")
+        # Entity references render as literal text without becoming Markdown syntax.
+        flat = " ".join(str(value).splitlines())
+        return "".join(f"&#{ord(char)};" if char in string.punctuation else char for char in flat)
+    def code(value):
+        flat = " ".join(str(value).splitlines()).replace(chr(96), chr(39))
+        return chr(96) + flat + chr(96)
+
     updates = [row for row in report.get("upstreams", []) if row["changed"]]
     missing = [row for row in report.get("registry", []) if row["status"] != "present"]
     candidates = report.get("candidates", [])
@@ -404,7 +420,7 @@ def markdown(report):
         lines.append("")
     if missing:
         lines += ["## Registry work", ""]
-        lines += [f"- `{cell(row['name'])}@{cell(row['version'])}`: {row['status']}" for row in missing]
+        lines += [f"- {cell(row['name'])}@{cell(row['version'])}: {cell(row['status'])}" for row in missing]
         lines.append("")
     if candidates:
         lines += ["## Candidates requiring semantic review", ""]
@@ -417,10 +433,10 @@ def markdown(report):
         lines += ["## Isolated snapshot", "", f"Status: **{snapshot['status']}**"]
         for key, label in (("selected", "Selected repositories"), ("deferred", "Deferred upstream updates")):
             if snapshot.get(key):
-                lines.append(f"- {label}: " + ", ".join(f"`{cell(path)}`" for path in snapshot[key]))
+                lines.append(f"- {label}: " + ", ".join(code(path) for path in snapshot[key]))
         for key in ("branch", "worktree", "commit", "error"):
             if key in snapshot:
-                lines.append(f"- {key}: `{cell(snapshot[key])}`")
+                lines.append(f"- {key}: {code(snapshot[key])}")
         lines.append("")
     return "\n".join(lines) + "\n"
 
