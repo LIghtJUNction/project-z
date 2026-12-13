@@ -97,6 +97,26 @@ class UpstreamAncestry(unittest.TestCase):
         self.assertIn("git exited", str(caught.exception))
         self.assertNotIn("divergence", str(caught.exception))
 
+    def test_inconclusive_shallow_history_is_not_reported_as_divergence(self):
+        replies = [subprocess.CompletedProcess([], 1, "", ""),
+                   subprocess.CompletedProcess([], 0, "true\n", "")]
+        with patch.object(subprocess, "run", side_effect=replies):
+            with self.assertRaisesRegex(maintenance.MaintenanceError, "could not check ancestry.*shallow history") as caught:
+                self.check(self.pinned)
+        self.assertNotIn("not a fast-forward", str(caught.exception))
+
+    def test_summary_renders_diagnostic_punctuation_as_literal_text(self):
+        import html
+
+        error = "diagnostic: angle <brackets> | and [punctuation] `quoted`"
+        report = {"created_at": "fixture", "errors": [error]}
+        line = maintenance.markdown(report).splitlines()[-2]
+        self.assertNotIn("<", line)
+        self.assertNotIn("|", line)
+        self.assertNotIn("[", line)
+        self.assertEqual(html.unescape(line), f"- {error}")
+        self.assertEqual(report["errors"], [error])
+
     def test_timeout_blocks_without_claiming_divergence(self):
         with patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired("git", 90)):
             with self.assertRaisesRegex(maintenance.MaintenanceError, "could not check ancestry.*timed out"):
