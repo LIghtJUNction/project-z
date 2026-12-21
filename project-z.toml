@@ -20,9 +20,8 @@ manifests = ["Cargo.toml"]
 
 [repositories.ssmcp]
 role = "application"
-manifests = ["Cargo.toml", "apps/ssmcp-desktop/Cargo.toml"]
-# Manages the standalone Zuse CLI at runtime; it is not a linked Cargo dependency.
-requires = ["zuse"]
+# SSMCP v0.29.0 is a standalone CLI; the old desktop workspace was removed.
+manifests = ["Cargo.toml"]
 
 [repositories.ztty]
 role = "application"
