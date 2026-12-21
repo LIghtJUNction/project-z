@@ -25,7 +25,8 @@ manifests = ["Cargo.toml"]
 
 [repositories.ztty]
 role = "application"
-manifests = ["Cargo.toml", "examples/dedent-plugin/Cargo.toml", "tests/fixtures/text-plugin/Cargo.toml"]
+# The terminal is now a native ASMR assembly application.
+manifests = []
 
 [repositories.zcalld]
 role = "application"
@@ -127,6 +128,7 @@ role = "application"
 
 # Authoritative product versions for non-Cargo repositories.
 [scheduled.version_manifests]
+ztty = "asmr.toml"
 oh-my-ztty = "VERSION"
 zcall-omarchy = "VERSION"
 zcalld-compat = "VERSION"

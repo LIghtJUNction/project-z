@@ -88,7 +88,7 @@ def bundle():
 
 @cache
 def native_version(url, sha, manifest):
-    require(manifest in {"VERSION", "pyproject.toml", "zuse.json"}, "unknown version manifest")
+    require(manifest in {"VERSION", "pyproject.toml", "zuse.json", "asmr.toml"}, "unknown version manifest")
     owner, repo = maintenance.github_identity(url)
     blob = json.loads(gh("api", f"repos/{owner}/{repo}/contents/{manifest}?ref={sha}"))
     require(blob["type"] == "file" and blob["encoding"] == "base64", "invalid version manifest")
@@ -97,6 +97,8 @@ def native_version(url, sha, manifest):
         return text.strip()
     if manifest == "pyproject.toml":
         return tomllib.loads(text)["project"]["version"]
+    if manifest == "asmr.toml":
+        return tomllib.loads(text)["package"]["version"]
     return json.loads(text)["version"]
 
 
@@ -108,6 +110,11 @@ def packages(ref, changed):
     for repo in data["repositories"]:
         name = repo["name"]
         if name in changed and name in manifests:
+            # Historical Rust snapshots already carry the product version.
+            if manifests[name] == "asmr.toml" and any(
+                p["repository"] == name and p["name"] == name for p in result
+            ):
+                continue
             version = native_version(repo["url"], repo["commit"], manifests[name])
             version_key(version)
             result.append(dict(repository=name, name=name, version=version, publish=False))
@@ -319,6 +326,17 @@ def record():
         output(children=json.dumps(frozen["targets"], separators=(",", ":")))
 
 
+def verify_ztty_assembly():
+    """Require a successful full native test for the exact recorded terminal source."""
+    ref = links(git("rev-parse", "HEAD")).get("ztty")
+    require(ref and re.fullmatch(r"[0-9a-f]{40}", ref), "missing pinned ztty source")
+    require(git("-C", "ztty", "rev-parse", "HEAD") == ref, "ztty checkout differs from gitlink")
+    runs = json.loads(gh("api", f"repos/LIghtJUNction/ztty/actions/workflows/assembly.yml/runs?head_sha={ref}&status=completed&per_page=30"))["workflow_runs"]
+    verified = [run for run in runs if run["head_sha"] == ref and run["conclusion"] == "success"]
+    require(verified, f"ztty: no successful full native assembly CI for {ref}")
+    print(f"ztty exact native test: {verified[0]['html_url']}")
+
+
 def affected_tests():
     sha = git("rev-parse", "HEAD")
     changed = verify(os.environ["GITHUB_SHA"], sha)
@@ -328,6 +346,8 @@ def affected_tests():
         selection = [arg for name in sorted(changed) for arg in ("--affected", name)]
         subprocess.run([sys.executable, "scripts/project_z.py", "run", *selection, "--", "test", "--tests"],
                        check=True)
+    if "ztty" in affected and not Path("ztty/Cargo.toml").exists():
+        verify_ztty_assembly()
     if "oh-my-ztty" in affected:
         subprocess.run(["make", "-C", "oh-my-ztty", "check"], check=True)
 
@@ -338,7 +358,7 @@ def main():
     verify_cmd = sub.add_parser("verify")
     verify_cmd.add_argument("base")
     verify_cmd.add_argument("sha")
-    for cmd in ["bundle", "package", "record", "pre-push", "affected-tests"]:
+    for cmd in ["bundle", "package", "record", "pre-push", "affected-tests", "verify-ztty"]:
         sub.add_parser(cmd)
     args = parser.parse_args()
     if args.cmd == "verify":
@@ -346,7 +366,7 @@ def main():
     elif args.cmd == "pre-push":
         compare_push(sys.stdin, os.environ["GITHUB_SHA"], os.environ["CANDIDATE"], os.environ["RELEASE_TAG"])
     else:
-        {"bundle": bundle, "package": package, "record": record, "affected-tests": affected_tests}[args.cmd]()
+        {"bundle": bundle, "package": package, "record": record, "affected-tests": affected_tests, "verify-ztty": verify_ztty_assembly}[args.cmd]()
 
 
 if __name__ == "__main__":

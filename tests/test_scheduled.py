@@ -108,6 +108,27 @@ class ScheduledTests(unittest.TestCase):
             s.native_version("https://github.com/test/child.git", "2"*40, "../other")
         remote.assert_not_called()
 
+    def test_assembly_product_version_does_not_fetch_removed_historical_manifest(self):
+        Path("project-z.toml").write_text('[scheduled.version_manifests]\nchild="asmr.toml"\n')
+        repo = dict(name="child", path="child", url="https://github.com/test/child.git", branch="main", commit="2"*40)
+        old = dict(repositories=[repo], packages=[dict(repository="child", name="child", version="0.6.4", publish=True)])
+        new = dict(repositories=[repo], packages=[])
+        blob = json.dumps(dict(type="file", encoding="base64", content=base64.b64encode(b'[package]\nversion="0.8.2"\n').decode()))
+        s.native_version.cache_clear()
+        self.addCleanup(s.native_version.cache_clear)
+        with patch.object(s, "catalog", side_effect=[old,new]), patch.object(s, "gh", return_value=blob) as remote:
+            self.assertEqual(s.versions("old", {"child"}), {("child", "child"): "0.6.4"})
+            self.assertEqual(s.packages("new", {"child"}), [dict(repository="child", name="child", version="0.8.2", publish=False)])
+            remote.assert_called_once()
+
+    def test_assembly_gate_requires_exact_successful_commit(self):
+        sha = "2"*40
+        with patch.object(s, "links", return_value={"ztty":sha}), patch.object(s,"git",return_value=sha):
+            with patch.object(s,"gh",return_value=json.dumps({"workflow_runs":[{"head_sha":"3"*40,"conclusion":"success"}]})), self.assertRaisesRegex(ValueError,"no successful full native"):
+                s.verify_ztty_assembly()
+            with patch.object(s,"gh",return_value=json.dumps({"workflow_runs":[{"head_sha":sha,"conclusion":"success","html_url":"https://example.invalid/ci"}]})):
+                s.verify_ztty_assembly()
+
     def test_historical_version_in_another_snapshot_skips(self):
         sha = self.snapshot("2", "0.1.1")
         s.git("tag", "v0.1.1", self.snapshot("3", "0.1.1"))
