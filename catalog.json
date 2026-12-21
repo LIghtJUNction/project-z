@@ -79,7 +79,7 @@
       "path": "ssmcp",
       "url": "https://github.com/LIghtJUNction/ssmcp.git",
       "branch": "main",
-      "commit": "83ae9113f10c86709404ebb4ea0cf6307ca31b2f",
+      "commit": "9128f262bb3640c4d6fa79171b7738975f1297d6",
       "role": "application",
       "manifests": [
         "Cargo.toml",
