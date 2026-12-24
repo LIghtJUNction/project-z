@@ -136,6 +136,9 @@
 [submodule "zmem"]
 	path = zmem
 	url = https://github.com/LIghtJUNction/zmem.git
+[submodule "zchat"]
+	path = zchat
+	url = https://github.com/LIghtJUNction/zchat.git
 [submodule "zbridge"]
 	path = zbridge
 	url = https://github.com/LIghtJUNction/zbridge.git
