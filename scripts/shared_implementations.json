@@ -93,7 +93,9 @@
               "encode_lower",
               "decode"
             ]
-          }
+          },
+          "retired": true,
+          "retired_reason": "ztty was rewritten in pure assembly (src/*.s); Rust routes no longer exist"
         },
         {
           "path": "src/output_tail.rs",
@@ -101,7 +103,9 @@
             "z64": [
               "encode"
             ]
-          }
+          },
+          "retired": true,
+          "retired_reason": "ztty was rewritten in pure assembly (src/*.s); Rust routes no longer exist"
         },
         {
           "path": "src/json.rs",
@@ -110,7 +114,9 @@
               "json::Writer::new",
               "json::ControlEscapes::Unicode"
             ]
-          }
+          },
+          "retired": true,
+          "retired_reason": "ztty was rewritten in pure assembly (src/*.s); Rust routes no longer exist"
         }
       ],
       "generated_paths": {}
@@ -238,7 +244,9 @@
             "zhex": [
               "encode_lower"
             ]
-          }
+          },
+          "retired": true,
+          "retired_reason": "ssmcp removed src/hex.rs and its zhex dependency"
         }
       ],
       "generated_paths": {}

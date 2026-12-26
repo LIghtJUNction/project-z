@@ -63,6 +63,7 @@ role = "shell"
 
 [repositories.oh-my-ztty]
 role = "suite"
+archived = true
 # Linux launchers select the separately installed native zrun shell by default.
 requires = ["ztty", "zrun", "ssmcp", "zshard", "zdot", "zrc", "zfetch", "zmem", "zuse"]
 

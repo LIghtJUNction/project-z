@@ -158,6 +158,8 @@ def errors(data, root, *, command, relative, identity, policy=None):
                 name = route["path"]
                 route_label = f"{label}/{name}"
                 if name not in texts:
+                    if route.get("retired") and not (source / name).exists():
+                        continue
                     errors.append(f"{route_label}: shared-implementation route is missing, untracked or excluded; review the route policy")
                     continue
                 reference_name = route.get("reference_path", name)

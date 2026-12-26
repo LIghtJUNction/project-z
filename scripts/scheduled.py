@@ -348,7 +348,7 @@ def affected_tests():
                        check=True)
     if "ztty" in affected and not Path("ztty/Cargo.toml").exists():
         verify_ztty_assembly()
-    if "oh-my-ztty" in affected:
+    if "oh-my-ztty" in affected and not policy(ROOT).get("repositories", {}).get("oh-my-ztty", {}).get("archived"):
         subprocess.run(["make", "-C", "oh-my-ztty", "check"], check=True)
 
 

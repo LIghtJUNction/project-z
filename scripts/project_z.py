@@ -404,6 +404,8 @@ def source_link_errors(data, rules, root=ROOT, *, check_checkouts=True):
                   if repo.get("url") and github_identity(repo["url"])}
     link_rules = {name: dict(options) for name, options in rules.get("repositories", {}).items()}
     for repo in repos.values():
+        if link_rules.get(repo["name"], {}).get("archived"):
+            continue
         module_file = root / repo.get("path", repo["name"]) / ".gitmodules"
         if not module_file.exists():
             continue
@@ -422,6 +424,8 @@ def source_link_errors(data, rules, root=ROOT, *, check_checkouts=True):
                     errors.append(f"{repo['name']}/{path}: source_links disagrees with .gitmodules")
                 links[path] = target
     for owner, options in link_rules.items():
+        if options.get("archived"):
+            continue
         links = options.get("source_links", {})
         if not isinstance(links, dict):
             errors.append(f"{owner}: source_links must map relative gitlink paths to repository names")
