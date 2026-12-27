@@ -225,5 +225,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
           sudo apt-get install -y zsh
           python3 scripts/scheduled.py affected-tests
