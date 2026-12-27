@@ -799,13 +799,19 @@ def main(argv=None):
             if errors:
                 raise CoordinationError("\n".join(errors))
             failures = []
+            clean_after = os.environ.get("GITHUB_ACTIONS") == "true"
             for repo in repos:
                 for manifest in repo["manifests"]:
+                    manifest_path = root / repo["path"] / manifest
                     print(f"[{repo['name']}] cargo {' '.join(cargo_args)}", flush=True)
-                    invocation = cargo_invocation(cargo_args, root / repo["path"] / manifest)
+                    invocation = cargo_invocation(cargo_args, manifest_path)
                     result = subprocess.run(background_command(invocation), cwd=root)
                     if result.returncode:
                         failures.append(f"{repo['name']}: exit {result.returncode}")
+                    if clean_after:
+                        target_dir = manifest_path.parent / "target"
+                        if target_dir.is_dir():
+                            shutil.rmtree(target_dir, ignore_errors=True)
             if failures:
                 raise CoordinationError("\n".join(failures))
     except (CoordinationError, OSError, ValueError, KeyError, configparser.Error, subprocess.TimeoutExpired) as error:
