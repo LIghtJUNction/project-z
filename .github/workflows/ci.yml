@@ -99,7 +99,7 @@ jobs:
           components: clippy, rustfmt
       - name: Install Linux native library headers
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libx11-dev libgl1-mesa-dev libfreetype6-dev libfontconfig1-dev
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libx11-dev libgl1-mesa-dev libfreetype6-dev libfontconfig1-dev libxcb-imdkit-dev libxcb1-dev libxcb-shape0-dev libxcb-xkb-dev libxkbcommon-x11-dev
       - name: Prepare the shared Linux input environment
         if: runner.os == 'Linux' && inputs.release_consumers
         uses: ./ztype/.github/actions/setup-linux
